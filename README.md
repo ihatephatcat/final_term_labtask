@@ -6,7 +6,7 @@ Advanced Programming in Web Technology
 
 | Lab | Topic | Status |
 |---|---|---|
-| React1 | Components, Props and Custom Styling | In Progress |
+| React1 | Components, Props and Custom Styling | Completed |
 | React2 | State Management, Side Effects and Interactivity | Pending |
 | React3 | Context API and Form Validation | Pending |
 
