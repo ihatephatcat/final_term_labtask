@@ -1,20 +1,20 @@
 import { useContext } from 'react'
 import PropTypes from 'prop-types'
 import { ThemeContext } from './ThemeContext'
+import { StudentContext } from './StudentContext'
 
 interface HeaderProps {
     title: string,
-    tagline: string,
-    favoriteCount: number
+    tagline: string
 }
 
 export default function DashboardHeader({
     title,
-    tagline,
-    favoriteCount
+    tagline
 }: HeaderProps) {
 
     const themeContext = useContext(ThemeContext)
+    const studentContext = useContext(StudentContext)
 
     if (!themeContext) {
         throw new Error(
@@ -22,7 +22,14 @@ export default function DashboardHeader({
         )
     }
 
+    if (!studentContext) {
+        throw new Error(
+            "DashboardHeader must be inside StudentProvider"
+        )
+    }
+
     const { theme, toggleTheme } = themeContext
+    const { favorites } = studentContext
 
     return (
         <header className="dashboardHeader">
@@ -32,7 +39,7 @@ export default function DashboardHeader({
             <p>{tagline}</p>
 
             <div className="favoriteCount">
-                ★ Favorites: {favoriteCount}
+                ★ Favorites: {favorites.length}
             </div>
 
             <button
@@ -56,6 +63,5 @@ export default function DashboardHeader({
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-    favoriteCount: PropTypes.number.isRequired
+    tagline: PropTypes.string.isRequired
 }

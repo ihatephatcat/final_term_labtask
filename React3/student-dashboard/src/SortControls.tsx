@@ -1,17 +1,21 @@
-import PropTypes from 'prop-types'
+import { useContext } from 'react'
+import { StudentContext } from './StudentContext'
 import './SortControls.css'
 
 export type SortOption = "default" | "name" | "gpa"
 
-interface SortControlsProps {
-    sortBy: SortOption,
-    onSortChange: (option: SortOption) => void
-}
+export default function SortControls() {
 
-export default function SortControls({
-    sortBy,
-    onSortChange
-}: SortControlsProps) {
+    const studentContext = useContext(StudentContext)
+
+    if (!studentContext) {
+        throw new Error(
+            "SortControls must be inside StudentProvider"
+        )
+    }
+
+    const { sortBy, setSortBy } = studentContext
+
     return (
         <div className="sortControls">
 
@@ -24,7 +28,7 @@ export default function SortControls({
                     className={sortBy === "default"
                         ? "sortButton active"
                         : "sortButton"}
-                    onClick={() => onSortChange("default")}
+                    onClick={() => setSortBy("default")}
                     aria-pressed={sortBy === "default"}
                 >
                     Default
@@ -35,7 +39,7 @@ export default function SortControls({
                     className={sortBy === "name"
                         ? "sortButton active"
                         : "sortButton"}
-                    onClick={() => onSortChange("name")}
+                    onClick={() => setSortBy("name")}
                     aria-pressed={sortBy === "name"}
                 >
                     Name (A–Z)
@@ -46,7 +50,7 @@ export default function SortControls({
                     className={sortBy === "gpa"
                         ? "sortButton active"
                         : "sortButton"}
-                    onClick={() => onSortChange("gpa")}
+                    onClick={() => setSortBy("gpa")}
                     aria-pressed={sortBy === "gpa"}
                 >
                     GPA (High to Low)
@@ -56,14 +60,4 @@ export default function SortControls({
 
         </div>
     )
-}
-
-SortControls.propTypes = {
-    sortBy: PropTypes.oneOf([
-        "default",
-        "name",
-        "gpa"
-    ]).isRequired,
-
-    onSortChange: PropTypes.func.isRequired
 }

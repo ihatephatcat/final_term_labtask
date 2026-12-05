@@ -1,58 +1,29 @@
-import { useState, useEffect } from 'react'
+import { useContext, useEffect } from 'react'
 import './App.css'
 import './LoadingSpinner.css'
 import DashboardHeader from './DashboardHeader'
 import StudentCard from './StudentCard'
-import type { StudentProps } from './StudentCard'
 import StatBadge from './StatBadge'
 import SearchBar from './SearchBar'
 import SortControls from './SortControls'
-import type { SortOption } from './SortControls'
-import { studentData } from './studentData'
+import { StudentContext } from './StudentContext'
 
 function App() {
 
-    const [students, setStudents] = useState<StudentProps[]>([])
-    const [isLoading, setIsLoading] = useState(true)
-    const [query, setQuery] = useState("")
-    const [favorites, setFavorites] = useState<string[]>([])
-    const [sortBy, setSortBy] = useState<SortOption>("default")
+    const studentContext = useContext(StudentContext)
 
-    useEffect(() => {
-
-        const timer = setTimeout(() => {
-            setStudents(studentData)
-            setIsLoading(false)
-        }, 1500)
-
-        return () => {
-            clearTimeout(timer)
-        }
-
-    }, [])
-
-    function handleFavoriteChange(id: string, isFavorite: boolean) {
-
-        setFavorites(previousFavorites => {
-
-            if (isFavorite) {
-
-                if (previousFavorites.includes(id)) {
-                    return previousFavorites
-                }
-
-                return [...previousFavorites, id]
-
-            } else {
-
-                return previousFavorites.filter(
-                    favoriteId => favoriteId !== id
-                )
-
-            }
-
-        })
+    if (!studentContext) {
+        throw new Error(
+            "App must be inside StudentProvider"
+        )
     }
+
+    const {
+        students,
+        isLoading,
+        query,
+        sortBy
+    } = studentContext
 
     const searchText = query.trim().toLowerCase()
 
@@ -102,7 +73,6 @@ function App() {
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Manage and explore student information"
-                favoriteCount={favorites.length}
             />
 
             <main>
@@ -133,15 +103,9 @@ function App() {
 
                     <h2>Students</h2>
 
-                    <SearchBar
-                        query={query}
-                        onSearch={setQuery}
-                    />
+                    <SearchBar />
 
-                    <SortControls
-                        sortBy={sortBy}
-                        onSortChange={setSortBy}
-                    />
+                    <SortControls />
 
                     {
                         isLoading ? (
@@ -187,8 +151,6 @@ function App() {
                                                         gpa={student.gpa}
                                                         major={student.major}
                                                         courses={student.courses}
-                                                        initialFavorite={favorites.includes(student.id)}
-                                                        onFavoriteChange={handleFavoriteChange}
                                                     />
                                                 ))
                                             }

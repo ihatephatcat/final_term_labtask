@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
 import CourseTag from './CourseTag'
 import type { CourseTagProps } from './CourseTag'
 import StatBadge from './StatBadge'
+import { StudentContext } from './StudentContext'
 import './Favorite.css'
 
 export interface StudentProps {
@@ -14,32 +15,26 @@ export interface StudentProps {
     courses: CourseTagProps[]
 }
 
-interface StudentCardProps extends StudentProps {
-    initialFavorite: boolean,
-    onFavoriteChange: (id: string, isFavorite: boolean) => void
-}
-
 export default function StudentCard({
     name,
     id,
     avatar,
     gpa,
     major,
-    courses,
-    initialFavorite,
-    onFavoriteChange
-}: StudentCardProps) {
+    courses
+}: StudentProps) {
 
-    const [isFavorite, setIsFavorite] = useState(initialFavorite)
+    const studentContext = useContext(StudentContext)
 
-    function toggleFavorite() {
-
-        const newFavorite = !isFavorite
-
-        setIsFavorite(newFavorite)
-
-        onFavoriteChange(id, newFavorite)
+    if (!studentContext) {
+        throw new Error(
+            "StudentCard must be inside StudentProvider"
+        )
     }
+
+    const { favorites, toggleFavorite } = studentContext
+
+    const isFavorite = favorites.includes(id)
 
     return (
         <div className="studentCard">
@@ -85,7 +80,7 @@ export default function StudentCard({
                 className={isFavorite
                     ? "favoriteButton active"
                     : "favoriteButton"}
-                onClick={toggleFavorite}
+                onClick={() => toggleFavorite(id)}
                 aria-pressed={isFavorite}
                 aria-label={`Favorite ${name}`}
             >
@@ -108,8 +103,5 @@ StudentCard.propTypes = {
             courseName: PropTypes.string.isRequired,
             color: PropTypes.string.isRequired
         }).isRequired
-    ).isRequired,
-
-    initialFavorite: PropTypes.bool.isRequired,
-    onFavoriteChange: PropTypes.func.isRequired
+    ).isRequired
 }

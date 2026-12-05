@@ -3,13 +3,18 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
 import ThemeProvider from './ThemeProvider'
+import StudentProvider from './StudentProvider'
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
 
         <ThemeProvider>
 
-            <App />
+            <StudentProvider>
+
+                <App />
+
+            </StudentProvider>
 
         </ThemeProvider>
 
