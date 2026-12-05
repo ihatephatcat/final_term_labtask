@@ -1,0 +1,235 @@
+/* Application */
+
+#root {
+    min-height: 100vh;
+}
+
+
+/* Dashboard Header */
+
+.dashboardHeader {
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--spacing-xl);
+}
+
+.dashboardHeader h1 {
+    font-size: var(--font-title);
+    margin-bottom: var(--spacing-small);
+}
+
+.dashboardHeader p {
+    font-size: var(--font-normal);
+    color: var(--primary-light);
+}
+
+.dashboardHeader nav {
+    display: flex;
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-large);
+}
+
+.dashboardHeader nav a {
+    color: white;
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dashboardHeader nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Main Dashboard */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+}
+
+section {
+    margin-bottom: var(--spacing-xl);
+}
+
+section h2 {
+    font-size: var(--font-large);
+    margin-bottom: var(--spacing-medium);
+}
+
+#overview > p {
+    color: var(--muted-color);
+    margin-bottom: var(--spacing-large);
+}
+
+
+/* Overview Statistics */
+
+.overviewStats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-medium);
+}
+
+.overviewStats .statBadge {
+    background-color: var(--surface-color);
+    padding: var(--spacing-large);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.overviewStats .statValue {
+    font-size: var(--font-title);
+}
+
+
+/* Student Grid */
+
+.studentGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-large);
+}
+
+
+/* Student Card */
+
+.studentCard {
+    background-color: var(--surface-color);
+    padding: var(--spacing-large);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.studentCard:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.studentCard h2 {
+    font-size: 20px;
+    margin-bottom: var(--spacing-small);
+}
+
+.studentCard p {
+    color: var(--muted-color);
+    font-size: var(--font-small);
+    margin-bottom: var(--spacing-small);
+}
+
+.studentCard h3 {
+    font-size: var(--font-normal);
+    margin-bottom: var(--spacing-medium);
+}
+
+
+/* Student Avatar */
+
+.studentAvatar {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+
+    border-radius: 50%;
+
+    font-size: var(--font-large);
+    font-weight: bold;
+
+    margin-bottom: var(--spacing-medium);
+}
+
+
+/* Student Statistics */
+
+.studentStats {
+    display: flex;
+    gap: var(--spacing-medium);
+
+    margin-top: var(--spacing-medium);
+    margin-bottom: var(--spacing-large);
+}
+
+.studentStats .statBadge {
+    flex: 1;
+    background-color: var(--background-color);
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+}
+
+
+/* Reusable StatBadge */
+
+.statBadge {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+.statLabel {
+    font-size: var(--font-small);
+    color: var(--muted-color);
+}
+
+.statValue {
+    font-size: var(--font-large);
+    color: var(--primary-color);
+}
+
+
+/* Course List */
+
+.courseList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+}
+
+
+/* Reusable CourseTag */
+
+.courseTag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    font-size: var(--font-small);
+    font-weight: 500;
+
+    color: var(--text-color);
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .studentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: var(--spacing-medium);
+    }
+
+    .dashboardHeader {
+        padding: var(--spacing-large);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .overviewStats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboardHeader h1 {
+        font-size: var(--font-large);
+    }
+}
