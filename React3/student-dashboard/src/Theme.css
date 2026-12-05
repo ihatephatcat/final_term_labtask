@@ -1,0 +1,121 @@
+/* Theme Toggle Button */
+
+.themeToggle {
+    display: inline-block;
+
+    margin-top: var(--spacing-medium);
+    margin-left: var(--spacing-medium);
+    padding: var(--spacing-small) var(--spacing-medium);
+
+    font-family: inherit;
+    font-size: var(--font-small);
+    font-weight: bold;
+
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.themeToggle:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.themeToggle:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+
+/* Course Tag Background */
+
+.courseTag {
+    background-color: var(--course-color);
+}
+
+
+/* Dark Theme Variables */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary-color: #93c5fd;
+    --primary-light: #1e3a5f;
+
+    --background-color: #0f172a;
+    --surface-color: #1e293b;
+
+    --text-color: #f1f5f9;
+    --muted-color: #94a3b8;
+    --border-color: #334155;
+}
+
+
+/* Dark Dashboard Header */
+
+[data-theme="dark"] .dashboardHeader {
+    background-color: #172554;
+}
+
+[data-theme="dark"] .dashboardHeader p {
+    color: #bfdbfe;
+}
+
+
+/* Dark Student Cards */
+
+[data-theme="dark"] .studentCard {
+    box-shadow: none;
+}
+
+[data-theme="dark"] .studentCard:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Dark Course Tags */
+
+[data-theme="dark"] .courseTag {
+    background-color: color-mix(
+        in srgb,
+        var(--course-color) 20%,
+        var(--surface-color)
+    );
+
+    color: var(--text-color);
+}
+
+
+/* Dark Favorite Button */
+
+[data-theme="dark"] .favoriteButton.active {
+    color: #fde68a;
+    background-color: #422006;
+    border-color: #a16207;
+}
+
+[data-theme="dark"] .favoriteButton.active:hover {
+    background-color: #713f12;
+}
+
+
+/* Dark Sorting Controls */
+
+[data-theme="dark"] .sortButton.active {
+    color: #0f172a;
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 480px) {
+
+    .themeToggle {
+        margin-left: 0;
+        display: block;
+    }
+
+}

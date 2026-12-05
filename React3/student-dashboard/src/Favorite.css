@@ -1,0 +1,58 @@
+/* Favorite Button */
+
+.favoriteButton {
+    width: 100%;
+    margin-top: var(--spacing-large);
+    padding: 10px var(--spacing-medium);
+
+    font-family: inherit;
+    font-size: var(--font-small);
+    font-weight: bold;
+
+    color: var(--muted-color);
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.favoriteButton:hover {
+    background-color: var(--background-color);
+}
+
+.favoriteButton.active {
+    color: #92400e;
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+}
+
+.favoriteButton.active:hover {
+    background-color: #fde68a;
+}
+
+.favoriteButton:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+
+/* Header Favorite Counter */
+
+.favoriteCount {
+    display: inline-block;
+
+    margin-top: var(--spacing-medium);
+    padding: var(--spacing-small) var(--spacing-medium);
+
+    color: #fef3c7;
+    background-color: rgba(255, 255, 255, 0.15);
+
+    font-size: var(--font-small);
+    font-weight: bold;
+
+    border-radius: 8px;
+}
