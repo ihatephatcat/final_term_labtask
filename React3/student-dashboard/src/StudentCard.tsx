@@ -5,6 +5,7 @@ import type { CourseTagProps } from './CourseTag'
 import StatBadge from './StatBadge'
 import { StudentContext } from './StudentContext'
 import './Favorite.css'
+import './RemoveStudent.css'
 
 export interface StudentProps {
     name: string,
@@ -32,7 +33,11 @@ export default function StudentCard({
         )
     }
 
-    const { favorites, toggleFavorite } = studentContext
+    const {
+        favorites,
+        toggleFavorite,
+        removeStudent
+    } = studentContext
 
     const isFavorite = favorites.includes(id)
 
@@ -85,6 +90,15 @@ export default function StudentCard({
                 aria-label={`Favorite ${name}`}
             >
                 {isFavorite ? "★ Favorited" : "☆ Favorite"}
+            </button>
+
+            <button
+                type="button"
+                className="removeButton"
+                onClick={() => removeStudent(id)}
+                aria-label={`Remove ${name}`}
+            >
+                Remove Student
             </button>
 
         </div>

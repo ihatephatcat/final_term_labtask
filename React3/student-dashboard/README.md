@@ -1,54 +1,73 @@
-# React Lab 02 - Student Dashboard
+# React Lab 03 - Student Dashboard
 
 Advanced Programming in Web Technology
 
 ## Objective
 
-Extend the Lab 01 Student Dashboard by introducing state management,
-side effects, live search, sorting and interactive favorite functionality.
+Extend the Lab 02 Student Dashboard using the Context API,
+global state management, form validation and localStorage persistence.
 
 ## Features
 
 ### Inherited from Lab 01
 
-- Reusable StudentCard component
-- Reusable CourseTag component
-- Reusable StatBadge component
+- Reusable React components
+- Student cards
+- Course tags
+- Statistics badges
 - Dashboard header and navigation
-- Calculated student statistics
 - TypeScript interfaces
 - PropTypes validation
-- CSS custom properties
-- Responsive dashboard layout
+- Custom CSS variables
+- Responsive design
 
-### Introduced in Lab 02
+### Inherited from Lab 02
 
-- Simulated API fetching with a 1.5-second delay
-- Animated loading spinner
-- Live search by student name or major
-- Reusable SearchBar component
-- Favorite toggle with local state
-- State lifting and total favorite count
-- Dynamic browser document title
-- Reusable SortControls component
-- Alphabetical sorting
-- Descending GPA sorting
-- Default sorting order
-- Search result counter and empty state
+- Simulated API fetching
+- Loading spinner
+- Live student search
+- Favorite toggle
+- Dynamic document title
+- Student sorting controls
+
+### Introduced in Lab 03
+
+- ThemeContext and ThemeProvider
+- Light and dark mode
+- StudentContext and StudentProvider
+- Global student state management
+- Context-based search and sorting
+- Centralized favorite state
+- Add Student registration form
+- Manual form validation
+- Duplicate student ID detection
+- Inline validation errors
+- Automatic student avatar generation
+- Comma-separated course processing
+- Form reset after successful registration
+- Auto-dismissing success notification
+- Remove Student functionality
+- Student data persistence using localStorage
+- Student data rehydration on application load
 
 ## React Concepts
 
+- Functional components
+- JSX
+- Props
+- PropTypes
 - useState
 - useEffect
-- Effect dependencies
-- Effect cleanup
-- Controlled inputs
+- createContext
+- useContext
+- Context Provider pattern
+- Controlled form inputs
 - Event handling
-- Callback props
-- State lifting
+- Form validation
 - Conditional rendering
-- Derived data
 - Immutable state updates
+- Effect cleanup
+- Global state management
 
 ## Technologies
 
@@ -58,6 +77,7 @@ side effects, live search, sorting and interactive favorite functionality.
 - CSS
 - PropTypes
 - pnpm
+- Browser localStorage
 
 ## Installation
 
@@ -85,4 +105,4 @@ pnpm lint
 
 ## Status
 
-Lab 02 - Completed
+Lab 03 - Completed

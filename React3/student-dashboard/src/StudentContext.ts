@@ -15,7 +15,8 @@ interface StudentContextType {
     favorites: string[],
     toggleFavorite: (id: string) => void,
 
-    addStudent: (student: StudentProps) => void
+    addStudent: (student: StudentProps) => void,
+    removeStudent: (id: string) => void
 }
 
 export const StudentContext = createContext<StudentContextType | undefined>(

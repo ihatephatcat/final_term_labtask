@@ -142,7 +142,13 @@ function App() {
 
                                             <h3>No students found</h3>
 
-                                            <p>Try searching with a different name or major.</p>
+                                            <p>
+                                                {
+                                                    totalStudents === 0
+                                                        ? "Add a student using the registration form."
+                                                        : "Try searching with a different name or major."
+                                                }
+                                            </p>
 
                                         </div>
 

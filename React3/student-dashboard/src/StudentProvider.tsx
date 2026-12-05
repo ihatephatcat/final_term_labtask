@@ -10,6 +10,8 @@ interface StudentProviderProps {
     children: ReactNode
 }
 
+const STORAGE_KEY = "react3-students"
+
 export default function StudentProvider({
     children
 }: StudentProviderProps) {
@@ -23,8 +25,39 @@ export default function StudentProvider({
     useEffect(() => {
 
         const timer = setTimeout(() => {
-            setStudents(studentData)
+
+            let initialStudents = studentData
+
+            try {
+
+                const savedStudents = localStorage.getItem(
+                    STORAGE_KEY
+                )
+
+                if (savedStudents !== null) {
+
+                    const parsedStudents = JSON.parse(savedStudents)
+
+                    if (Array.isArray(parsedStudents)) {
+
+                        initialStudents = parsedStudents
+
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Unable to load saved students.",
+                    error
+                )
+
+            }
+
+            setStudents(initialStudents)
             setIsLoading(false)
+
         }, 1500)
 
         return () => {
@@ -32,6 +65,30 @@ export default function StudentProvider({
         }
 
     }, [])
+
+    useEffect(() => {
+
+        if (isLoading) {
+            return
+        }
+
+        try {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(students)
+            )
+
+        } catch (error) {
+
+            console.warn(
+                "Unable to save student data.",
+                error
+            )
+
+        }
+
+    }, [students, isLoading])
 
     function toggleFavorite(id: string) {
 
@@ -68,6 +125,21 @@ export default function StudentProvider({
         setQuery("")
     }
 
+    function removeStudent(id: string) {
+
+        setStudents(previousStudents =>
+            previousStudents.filter(
+                student => student.id !== id
+            )
+        )
+
+        setFavorites(previousFavorites =>
+            previousFavorites.filter(
+                favoriteId => favoriteId !== id
+            )
+        )
+    }
+
     return (
         <StudentContext.Provider
             value={{
@@ -79,7 +151,8 @@ export default function StudentProvider({
                 setSortBy,
                 favorites,
                 toggleFavorite,
-                addStudent
+                addStudent,
+                removeStudent
             }}
         >
 

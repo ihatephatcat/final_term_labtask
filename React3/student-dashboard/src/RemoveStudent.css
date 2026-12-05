@@ -1,0 +1,44 @@
+/* Remove Student Button */
+
+.removeButton {
+    width: 100%;
+    margin-top: var(--spacing-small);
+    padding: 10px var(--spacing-medium);
+
+    font-family: inherit;
+    font-size: var(--font-small);
+    font-weight: bold;
+
+    color: #dc2626;
+    background-color: var(--surface-color);
+
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.removeButton:hover {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.removeButton:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+
+
+/* Dark Mode */
+
+[data-theme="dark"] .removeButton {
+    color: #fca5a5;
+    border-color: #7f1d1d;
+}
+
+[data-theme="dark"] .removeButton:hover {
+    background-color: #450a0a;
+    color: #fecaca;
+}
