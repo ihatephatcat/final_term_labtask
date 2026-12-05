@@ -6,6 +6,8 @@ import StudentCard from './StudentCard'
 import type { StudentProps } from './StudentCard'
 import StatBadge from './StatBadge'
 import SearchBar from './SearchBar'
+import SortControls from './SortControls'
+import type { SortOption } from './SortControls'
 import { studentData } from './studentData'
 
 function App() {
@@ -14,6 +16,7 @@ function App() {
     const [isLoading, setIsLoading] = useState(true)
     const [query, setQuery] = useState("")
     const [favorites, setFavorites] = useState<string[]>([])
+    const [sortBy, setSortBy] = useState<SortOption>("default")
 
     useEffect(() => {
 
@@ -58,13 +61,29 @@ function App() {
         student.major.toLowerCase().includes(searchText)
     )
 
+    const sortedStudents = [...filteredStudents]
+
+    if (sortBy === "name") {
+
+        sortedStudents.sort((a, b) =>
+            a.name.localeCompare(b.name)
+        )
+
+    } else if (sortBy === "gpa") {
+
+        sortedStudents.sort((a, b) =>
+            b.gpa - a.gpa
+        )
+
+    }
+
     useEffect(() => {
 
         document.title = isLoading
             ? "Dashboard — Loading..."
-            : `Dashboard — ${filteredStudents.length} Students`
+            : `Dashboard — ${sortedStudents.length} Students`
 
-    }, [filteredStudents.length, isLoading])
+    }, [sortedStudents.length, isLoading])
 
     const totalStudents = students.length
 
@@ -117,6 +136,11 @@ function App() {
                         onSearch={setQuery}
                     />
 
+                    <SortControls
+                        sortBy={sortBy}
+                        onSortChange={setSortBy}
+                    />
+
                     {
                         isLoading ? (
 
@@ -133,11 +157,11 @@ function App() {
                             <>
 
                                 <p className="searchResults">
-                                    Showing {filteredStudents.length} of {totalStudents} students
+                                    Showing {sortedStudents.length} of {totalStudents} students
                                 </p>
 
                                 {
-                                    filteredStudents.length === 0 ? (
+                                    sortedStudents.length === 0 ? (
 
                                         <div className="emptyState">
 
@@ -152,7 +176,7 @@ function App() {
                                         <div className="studentGrid">
 
                                             {
-                                                filteredStudents.map(student => (
+                                                sortedStudents.map(student => (
                                                     <StudentCard
                                                         key={student.id}
                                                         name={student.name}
