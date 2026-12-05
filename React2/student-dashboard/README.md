@@ -1,15 +1,16 @@
-# React Lab 01 - Student Dashboard
+# React Lab 02 - Student Dashboard
 
 Advanced Programming in Web Technology
 
 ## Objective
 
-Build a static Student Dashboard using reusable React components,
-props, PropTypes validation and custom CSS.
+Extend the Lab 01 Student Dashboard by introducing state management,
+side effects, live search, sorting and interactive favorite functionality.
 
 ## Features
 
-- Four student cards
+### Inherited from Lab 01
+
 - Reusable StudentCard component
 - Reusable CourseTag component
 - Reusable StatBadge component
@@ -19,6 +20,35 @@ props, PropTypes validation and custom CSS.
 - PropTypes validation
 - CSS custom properties
 - Responsive dashboard layout
+
+### Introduced in Lab 02
+
+- Simulated API fetching with a 1.5-second delay
+- Animated loading spinner
+- Live search by student name or major
+- Reusable SearchBar component
+- Favorite toggle with local state
+- State lifting and total favorite count
+- Dynamic browser document title
+- Reusable SortControls component
+- Alphabetical sorting
+- Descending GPA sorting
+- Default sorting order
+- Search result counter and empty state
+
+## React Concepts
+
+- useState
+- useEffect
+- Effect dependencies
+- Effect cleanup
+- Controlled inputs
+- Event handling
+- Callback props
+- State lifting
+- Conditional rendering
+- Derived data
+- Immutable state updates
 
 ## Technologies
 
@@ -55,4 +85,4 @@ pnpm lint
 
 ## Status
 
-Lab 01 - Completed
+Lab 02 - Completed

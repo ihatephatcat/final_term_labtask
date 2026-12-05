@@ -77,13 +77,15 @@ function App() {
 
     }
 
+    const displayedCount = sortedStudents.length
+
     useEffect(() => {
 
         document.title = isLoading
             ? "Dashboard — Loading..."
-            : `Dashboard — ${sortedStudents.length} Students`
+            : `Dashboard — ${displayedCount} ${displayedCount === 1 ? "Student" : "Students"}`
 
-    }, [sortedStudents.length, isLoading])
+    }, [displayedCount, isLoading])
 
     const totalStudents = students.length
 
@@ -157,11 +159,11 @@ function App() {
                             <>
 
                                 <p className="searchResults">
-                                    Showing {sortedStudents.length} of {totalStudents} students
+                                    Showing {displayedCount} of {totalStudents} {totalStudents === 1 ? "student" : "students"}
                                 </p>
 
                                 {
-                                    sortedStudents.length === 0 ? (
+                                    displayedCount === 0 ? (
 
                                         <div className="emptyState">
 
