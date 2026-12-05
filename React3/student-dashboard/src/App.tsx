@@ -6,6 +6,7 @@ import StudentCard from './StudentCard'
 import StatBadge from './StatBadge'
 import SearchBar from './SearchBar'
 import SortControls from './SortControls'
+import AddStudentForm from './AddStudentForm'
 import { StudentContext } from './StudentContext'
 
 function App() {
@@ -96,6 +97,14 @@ function App() {
                         />
 
                     </div>
+
+                </section>
+
+                <section id="addStudent">
+
+                    <h2>Add Student</h2>
+
+                    <AddStudentForm />
 
                 </section>
 
