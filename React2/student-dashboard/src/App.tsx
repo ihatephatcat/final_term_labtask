@@ -13,6 +13,7 @@ function App() {
     const [students, setStudents] = useState<StudentProps[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [query, setQuery] = useState("")
+    const [favorites, setFavorites] = useState<string[]>([])
 
     useEffect(() => {
 
@@ -26,6 +27,29 @@ function App() {
         }
 
     }, [])
+
+    function handleFavoriteChange(id: string, isFavorite: boolean) {
+
+        setFavorites(previousFavorites => {
+
+            if (isFavorite) {
+
+                if (previousFavorites.includes(id)) {
+                    return previousFavorites
+                }
+
+                return [...previousFavorites, id]
+
+            } else {
+
+                return previousFavorites.filter(
+                    favoriteId => favoriteId !== id
+                )
+
+            }
+
+        })
+    }
 
     const searchText = query.trim().toLowerCase()
 
@@ -57,6 +81,7 @@ function App() {
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Manage and explore student information"
+                favoriteCount={favorites.length}
             />
 
             <main>
@@ -136,6 +161,8 @@ function App() {
                                                         gpa={student.gpa}
                                                         major={student.major}
                                                         courses={student.courses}
+                                                        initialFavorite={favorites.includes(student.id)}
+                                                        onFavoriteChange={handleFavoriteChange}
                                                     />
                                                 ))
                                             }
