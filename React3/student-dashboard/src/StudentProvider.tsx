@@ -52,6 +52,22 @@ export default function StudentProvider({
         })
     }
 
+    function addStudent(student: StudentProps) {
+
+        setStudents(previousStudents => {
+
+            if (previousStudents.some(
+                existingStudent => existingStudent.id === student.id
+            )) {
+                return previousStudents
+            }
+
+            return [...previousStudents, student]
+        })
+
+        setQuery("")
+    }
+
     return (
         <StudentContext.Provider
             value={{
@@ -62,7 +78,8 @@ export default function StudentProvider({
                 sortBy,
                 setSortBy,
                 favorites,
-                toggleFavorite
+                toggleFavorite,
+                addStudent
             }}
         >
 

@@ -13,7 +13,9 @@ interface StudentContextType {
     setSortBy: (option: SortOption) => void,
 
     favorites: string[],
-    toggleFavorite: (id: string) => void
+    toggleFavorite: (id: string) => void,
+
+    addStudent: (student: StudentProps) => void
 }
 
 export const StudentContext = createContext<StudentContextType | undefined>(

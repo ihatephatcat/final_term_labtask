@@ -1,6 +1,7 @@
-import { useState, useContext } from 'react'
+import { useState, useContext, useEffect } from 'react'
 import type { FormEvent } from 'react'
 import { StudentContext } from './StudentContext'
+import type { StudentProps } from './StudentCard'
 import './AddStudentForm.css'
 
 interface FormData {
@@ -18,9 +19,48 @@ interface FormErrors {
     gpa?: string
 }
 
+const initialFormData: FormData = {
+    name: "",
+    id: "",
+    major: "",
+    gpa: "",
+    courses: ""
+}
+
+const courseColors = [
+    "#DBEAFE",
+    "#DCFCE7",
+    "#F3E8FF",
+    "#FEF3C7",
+    "#FCE7F3"
+]
+
 export default function AddStudentForm() {
 
     const studentContext = useContext(StudentContext)
+
+    const [formData, setFormData] = useState<FormData>(initialFormData)
+    const [errors, setErrors] = useState<FormErrors>({})
+
+    const [successMessage, setSuccessMessage] = useState<{
+        text: string
+    } | null>(null)
+
+    useEffect(() => {
+
+        if (!successMessage) {
+            return
+        }
+
+        const timer = setTimeout(() => {
+            setSuccessMessage(null)
+        }, 3000)
+
+        return () => {
+            clearTimeout(timer)
+        }
+
+    }, [successMessage])
 
     if (!studentContext) {
         throw new Error(
@@ -28,18 +68,7 @@ export default function AddStudentForm() {
         )
     }
 
-    const { students, isLoading } = studentContext
-
-    const [formData, setFormData] = useState<FormData>({
-        name: "",
-        id: "",
-        major: "",
-        gpa: "",
-        courses: ""
-    })
-
-    const [errors, setErrors] = useState<FormErrors>({})
-    const [isValid, setIsValid] = useState(false)
+    const { students, isLoading, addStudent } = studentContext
 
     function handleChange(field: keyof FormData, value: string) {
 
@@ -48,7 +77,10 @@ export default function AddStudentForm() {
             [field]: value
         }))
 
-        setIsValid(false)
+        setErrors(previousErrors => ({
+            ...previousErrors,
+            [field]: undefined
+        }))
     }
 
     function validateForm() {
@@ -106,6 +138,32 @@ export default function AddStudentForm() {
         return Object.keys(newErrors).length === 0
     }
 
+    function generateAvatar(name: string) {
+
+        return name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(word => word.charAt(0))
+            .join("")
+            .toUpperCase()
+    }
+
+    function generateCourses(courses: string) {
+
+        const courseNames = courses
+            .split(",")
+            .map(course => course.trim())
+            .filter(course => course !== "")
+
+        const uniqueCourses = [...new Set(courseNames)]
+
+        return uniqueCourses.map((courseName, index) => ({
+            courseName: courseName,
+            color: courseColors[index % courseColors.length]
+        }))
+    }
+
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
         event.preventDefault()
@@ -114,9 +172,28 @@ export default function AddStudentForm() {
             return
         }
 
-        const valid = validateForm()
+        if (!validateForm()) {
+            setSuccessMessage(null)
+            return
+        }
 
-        setIsValid(valid)
+        const newStudent: StudentProps = {
+            name: formData.name.trim(),
+            id: formData.id.trim(),
+            major: formData.major.trim(),
+            gpa: Number(formData.gpa),
+            avatar: generateAvatar(formData.name),
+            courses: generateCourses(formData.courses)
+        }
+
+        addStudent(newStudent)
+
+        setFormData(initialFormData)
+        setErrors({})
+
+        setSuccessMessage({
+            text: `${newStudent.name} has been registered successfully!`
+        })
     }
 
     return (
@@ -143,6 +220,7 @@ export default function AddStudentForm() {
                             handleChange("name", event.target.value)
                         }
                         className={errors.name ? "invalid" : ""}
+                        aria-invalid={!!errors.name}
                     />
 
                     {errors.name && (
@@ -169,6 +247,7 @@ export default function AddStudentForm() {
                             handleChange("id", event.target.value)
                         }
                         className={errors.id ? "invalid" : ""}
+                        aria-invalid={!!errors.id}
                     />
 
                     {errors.id && (
@@ -194,6 +273,7 @@ export default function AddStudentForm() {
                             handleChange("major", event.target.value)
                         }
                         className={errors.major ? "invalid" : ""}
+                        aria-invalid={!!errors.major}
                     />
 
                     {errors.major && (
@@ -222,6 +302,7 @@ export default function AddStudentForm() {
                             handleChange("gpa", event.target.value)
                         }
                         className={errors.gpa ? "invalid" : ""}
+                        aria-invalid={!!errors.gpa}
                     />
 
                     {errors.gpa && (
@@ -261,12 +342,12 @@ export default function AddStudentForm() {
                 className="submitButton"
                 disabled={isLoading}
             >
-                Validate Student
+                Add Student
             </button>
 
-            {isValid && (
+            {successMessage && (
                 <p className="validationMessage" role="status">
-                    Validation passed. Registration will be enabled next.
+                    {successMessage.text}
                 </p>
             )}
 
