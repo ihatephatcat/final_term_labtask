@@ -5,12 +5,14 @@ import DashboardHeader from './DashboardHeader'
 import StudentCard from './StudentCard'
 import type { StudentProps } from './StudentCard'
 import StatBadge from './StatBadge'
+import SearchBar from './SearchBar'
 import { studentData } from './studentData'
 
 function App() {
 
     const [students, setStudents] = useState<StudentProps[]>([])
     const [isLoading, setIsLoading] = useState(true)
+    const [query, setQuery] = useState("")
 
     useEffect(() => {
 
@@ -24,6 +26,21 @@ function App() {
         }
 
     }, [])
+
+    const searchText = query.trim().toLowerCase()
+
+    const filteredStudents = students.filter(student =>
+        student.name.toLowerCase().includes(searchText) ||
+        student.major.toLowerCase().includes(searchText)
+    )
+
+    useEffect(() => {
+
+        document.title = isLoading
+            ? "Dashboard — Loading..."
+            : `Dashboard — ${filteredStudents.length} Students`
+
+    }, [filteredStudents.length, isLoading])
 
     const totalStudents = students.length
 
@@ -70,6 +87,11 @@ function App() {
 
                     <h2>Students</h2>
 
+                    <SearchBar
+                        query={query}
+                        onSearch={setQuery}
+                    />
+
                     {
                         isLoading ? (
 
@@ -83,23 +105,47 @@ function App() {
 
                         ) : (
 
-                            <div className="studentGrid">
+                            <>
+
+                                <p className="searchResults">
+                                    Showing {filteredStudents.length} of {totalStudents} students
+                                </p>
 
                                 {
-                                    students.map(student => (
-                                        <StudentCard
-                                            key={student.id}
-                                            name={student.name}
-                                            id={student.id}
-                                            avatar={student.avatar}
-                                            gpa={student.gpa}
-                                            major={student.major}
-                                            courses={student.courses}
-                                        />
-                                    ))
+                                    filteredStudents.length === 0 ? (
+
+                                        <div className="emptyState">
+
+                                            <h3>No students found</h3>
+
+                                            <p>Try searching with a different name or major.</p>
+
+                                        </div>
+
+                                    ) : (
+
+                                        <div className="studentGrid">
+
+                                            {
+                                                filteredStudents.map(student => (
+                                                    <StudentCard
+                                                        key={student.id}
+                                                        name={student.name}
+                                                        id={student.id}
+                                                        avatar={student.avatar}
+                                                        gpa={student.gpa}
+                                                        major={student.major}
+                                                        courses={student.courses}
+                                                    />
+                                                ))
+                                            }
+
+                                        </div>
+
+                                    )
                                 }
 
-                            </div>
+                            </>
 
                         )
                     }
