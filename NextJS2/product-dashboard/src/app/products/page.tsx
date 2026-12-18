@@ -66,6 +66,10 @@ export default function Products() {
         <>
             <h1>Products</h1>
 
+            <Link href="/products/new" className="underline">
+                Add Product
+            </Link>
+
             <form onSubmit={(e) => {
                 e.preventDefault()
                 searchProducts()
