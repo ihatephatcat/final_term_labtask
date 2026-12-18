@@ -20,13 +20,37 @@ type ProductFormProps = {
 export default function ProductForm({ initialValues, onSubmit }: ProductFormProps) {
     const [formData, setFormData] = useState<ProductFormData>(initialValues)
     const [submitting, setSubmitting] = useState<boolean>(false)
+    const [submitted, setSubmitted] = useState<boolean>(false)
 
-    const inputStyle = "w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand dark:border-gray-600 dark:bg-gray-800"
+    const invalidName = submitted && formData.name.trim() === ""
+
+    const invalidPrice = submitted && (
+        formData.price === "" ||
+        Number(formData.price) <= 0 ||
+        !Number.isFinite(Number(formData.price))
+    )
+
+    const invalidStock = submitted && formData.stock !== "" && (
+        Number(formData.stock) < 0 ||
+        !Number.isInteger(Number(formData.stock))
+    )
+
+    const invalidCategory = submitted && formData.category.trim() === ""
+
+    function inputStyle(invalid: boolean = false) {
+        return `w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 dark:bg-gray-800 ${
+            invalid
+                ? "border-red-500 focus:ring-red-500"
+                : "border-gray-300 focus:ring-brand dark:border-gray-600"
+        }`
+    }
+
     const labelStyle = "mb-1 block text-sm font-medium"
 
     return (
         <form className="max-w-lg space-y-4 rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900" noValidate onSubmit={async (e) => {
             e.preventDefault()
+            setSubmitted(true)
             setSubmitting(true)
 
             try {
@@ -38,7 +62,12 @@ export default function ProductForm({ initialValues, onSubmit }: ProductFormProp
         }}>
             <div>
                 <label className={labelStyle} htmlFor="name">Name</label>
-                <input className={inputStyle} type="text" id="name"
+                <input
+                    className={inputStyle(invalidName)}
+                    type="text"
+                    id="name"
+                    required
+                    aria-invalid={invalidName}
                     value={formData.name}
                     onChange={(e) => {
                         setFormData({ ...formData, name: e.target.value })
@@ -48,7 +77,10 @@ export default function ProductForm({ initialValues, onSubmit }: ProductFormProp
 
             <div>
                 <label className={labelStyle} htmlFor="description">Description (optional)</label>
-                <input className={inputStyle} type="text" id="description"
+                <input
+                    className={inputStyle()}
+                    type="text"
+                    id="description"
                     value={formData.description}
                     onChange={(e) => {
                         setFormData({ ...formData, description: e.target.value })
@@ -58,7 +90,13 @@ export default function ProductForm({ initialValues, onSubmit }: ProductFormProp
 
             <div>
                 <label className={labelStyle} htmlFor="price">Price</label>
-                <input className={inputStyle} type="number" step="any" id="price"
+                <input
+                    className={inputStyle(invalidPrice)}
+                    type="number"
+                    step="any"
+                    id="price"
+                    required
+                    aria-invalid={invalidPrice}
                     value={formData.price}
                     onChange={(e) => {
                         setFormData({ ...formData, price: e.target.value })
@@ -68,7 +106,11 @@ export default function ProductForm({ initialValues, onSubmit }: ProductFormProp
 
             <div>
                 <label className={labelStyle} htmlFor="stock">Stock (optional)</label>
-                <input className={inputStyle} type="number" id="stock"
+                <input
+                    className={inputStyle(invalidStock)}
+                    type="number"
+                    id="stock"
+                    aria-invalid={invalidStock}
                     value={formData.stock}
                     onChange={(e) => {
                         setFormData({ ...formData, stock: e.target.value })
@@ -78,7 +120,12 @@ export default function ProductForm({ initialValues, onSubmit }: ProductFormProp
 
             <div>
                 <label className={labelStyle} htmlFor="category">Category</label>
-                <input className={inputStyle} type="text" id="category"
+                <input
+                    className={inputStyle(invalidCategory)}
+                    type="text"
+                    id="category"
+                    required
+                    aria-invalid={invalidCategory}
                     value={formData.category}
                     onChange={(e) => {
                         setFormData({ ...formData, category: e.target.value })
@@ -96,6 +143,7 @@ export default function ProductForm({ initialValues, onSubmit }: ProductFormProp
                         setFormData({ ...formData, isActive: e.target.checked })
                     }}
                 />
+
                 <label htmlFor="isActive" className="text-sm font-medium">
                     Active
                 </label>

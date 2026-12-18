@@ -7,6 +7,8 @@ import Link from "next/link"
 import type { Product } from "../types/product"
 import ProductForm from "./ProductForm"
 import type { ProductFormData } from "./ProductForm"
+import ErrorAlert from "./ErrorAlert"
+import SkeletonCards from "./SkeletonCards"
 import { getErrorMessage } from "../utils/error"
 
 type EditProductProps = {
@@ -59,14 +61,15 @@ export default function EditProductClient({ id }: EditProductProps) {
     }
 
     if (loading) {
-        return <p>Loading...</p>
+        return <SkeletonCards />
     }
 
     if (!product) {
         return (
             <>
-                <p>{errorMsg || "Product not found"}</p>
-                <Link href="/products" className="underline">
+                <ErrorAlert message={errorMsg || "Product not found"} />
+
+                <Link href="/products" className="text-brand hover:underline dark:text-blue-400">
                     Back to products
                 </Link>
             </>
@@ -84,16 +87,21 @@ export default function EditProductClient({ id }: EditProductProps) {
 
     return (
         <>
-            <h1>Edit Product</h1>
+            <h1 className="mb-4 text-2xl font-bold">Edit Product</h1>
 
             <ProductForm
                 initialValues={initialValues}
                 onSubmit={updateProduct}
             />
 
-            <p className="text-red-600">{errorMsg}</p>
+            <div className="max-w-lg">
+                <ErrorAlert message={errorMsg} />
+            </div>
 
-            <Link href={`/products/${id}`} className="underline">
+            <Link
+                href={`/products/${id}`}
+                className="mt-4 inline-block text-brand hover:underline dark:text-blue-400"
+            >
                 Back to product details
             </Link>
         </>

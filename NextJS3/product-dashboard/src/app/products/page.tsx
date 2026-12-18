@@ -6,6 +6,8 @@ import Link from "next/link"
 import type { Product } from "../../types/product"
 import ProductCard from "../../custom_components/ProductCard"
 import Button from "../../custom_components/Button"
+import ErrorAlert from "../../custom_components/ErrorAlert"
+import SkeletonCards from "../../custom_components/SkeletonCards"
 import { getErrorMessage } from "../../utils/error"
 
 export default function Products() {
@@ -129,7 +131,7 @@ export default function Products() {
                     onChange={(e) => setKeyword(e.target.value)}
                 />
 
-                <Button type="submit">
+                <Button type="submit" disabled={loading}>
                     Search
                 </Button>
             </form>
@@ -152,14 +154,14 @@ export default function Products() {
                 </div>
             </div>
 
-            <p className="text-red-600">{toggleError}</p>
-            <p className="text-red-600">{deleteError}</p>
+            <ErrorAlert message={toggleError} />
+            <ErrorAlert message={deleteError} />
 
             {
                 loading ? (
-                    <p>Loading...</p>
+                    <SkeletonCards />
                 ) : errorMsg ? (
-                    <p>{errorMsg}</p>
+                    <ErrorAlert message={errorMsg} />
                 ) : products.length === 0 ? (
                     <p>No products yet</p>
                 ) : (

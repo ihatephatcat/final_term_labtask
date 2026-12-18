@@ -7,6 +7,8 @@ import type { Product } from "../types/product"
 import { getErrorMessage } from "../utils/error"
 import PriceStockForm from "./PriceStockForm"
 import Button from "./Button"
+import ErrorAlert from "./ErrorAlert"
+import SkeletonCards from "./SkeletonCards"
 
 type ProductDetailsProps = {
     id: string
@@ -66,13 +68,14 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
     }
 
     if (loading) {
-        return <p>Loading...</p>
+        return <SkeletonCards />
     }
 
     if (errorMsg || !product) {
         return (
             <>
-                <p>{errorMsg || "Product not found"}</p>
+                <ErrorAlert message={errorMsg || "Product not found"} />
+
                 <Link href="/products" className="text-brand hover:underline dark:text-blue-400">
                     Back to products
                 </Link>
@@ -124,7 +127,7 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
                     </Link>
                 </div>
 
-                <p className="text-red-600">{toggleError}</p>
+                <ErrorAlert message={toggleError} />
             </div>
 
             <h2 className="mb-3 text-lg font-bold">Update Price and Stock</h2>
@@ -136,7 +139,9 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
                 onUpdate={updatePriceStock}
             />
 
-            <p className="text-red-600">{updateError}</p>
+            <div className="max-w-lg">
+                <ErrorAlert message={updateError} />
+            </div>
 
             <Link href="/products" className="mt-4 inline-block text-brand hover:underline dark:text-blue-400">
                 Back to products

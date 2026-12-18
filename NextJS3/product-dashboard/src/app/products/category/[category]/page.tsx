@@ -1,5 +1,6 @@
 ﻿import { Suspense } from "react"
 import CategoryProductsClient from "../../../../custom_components/CategoryProductsClient"
+import SkeletonCards from "../../../../custom_components/SkeletonCards"
 
 export const instant = false
 
@@ -18,7 +19,7 @@ async function CategoryProducts({ params }: CategoryPageProps) {
 
 export default function CategoryPage({ params }: CategoryPageProps) {
     return (
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<SkeletonCards />}>
             <CategoryProducts params={params} />
         </Suspense>
     )

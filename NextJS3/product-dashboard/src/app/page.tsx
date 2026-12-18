@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import type { Product } from "../types/product"
 import { getErrorMessage } from "../utils/error"
+import ErrorAlert from "../custom_components/ErrorAlert"
+import SkeletonCards from "../custom_components/SkeletonCards"
 
 export default function Home() {
     const [products, setProducts] = useState<Product[]>([])
@@ -31,25 +33,46 @@ export default function Home() {
     const activeProducts = products.filter((p) => p.isActive).length
     const totalStock = products.reduce((total, p) => total + p.stock, 0)
 
+    const stats = [
+        { label: "Total Products", value: totalProducts },
+        { label: "Active Products", value: activeProducts },
+        { label: "Total Stock", value: totalStock }
+    ]
+
     return (
         <>
-            <h1 className="text-3xl font-bold text-brand dark:text-blue-400">
+            <h1 className="mb-2 text-3xl font-bold text-brand dark:text-blue-400">
                 Product Inventory Dashboard
             </h1>
 
-            <p>Manage your products in one place.</p>
+            <p className="mb-6 text-gray-600 dark:text-gray-300">
+                Manage your products in one place.
+            </p>
 
             {
                 loading ? (
-                    <p>Loading...</p>
+                    <SkeletonCards />
                 ) : errorMsg ? (
-                    <p>{errorMsg}</p>
+                    <ErrorAlert message={errorMsg} />
                 ) : (
-                    <>
-                        <p>Total Products: {totalProducts}</p>
-                        <p>Active Products: {activeProducts}</p>
-                        <p>Total Stock: {totalStock}</p>
-                    </>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {
+                            stats.map((stat) => (
+                                <div
+                                    key={stat.label}
+                                    className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900"
+                                >
+                                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                                        {stat.label}
+                                    </p>
+
+                                    <p className="mt-2 text-3xl font-bold text-brand dark:text-blue-400">
+                                        {stat.value}
+                                    </p>
+                                </div>
+                            ))
+                        }
+                    </div>
                 )
             }
         </>

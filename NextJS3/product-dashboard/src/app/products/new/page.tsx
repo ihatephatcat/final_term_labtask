@@ -6,6 +6,7 @@ import axios from "axios"
 import Link from "next/link"
 import ProductForm from "../../../custom_components/ProductForm"
 import type { ProductFormData } from "../../../custom_components/ProductForm"
+import ErrorAlert from "../../../custom_components/ErrorAlert"
 import { getErrorMessage } from "../../../utils/error"
 
 type ProductInput = {
@@ -62,13 +63,21 @@ export default function NewProduct() {
 
     return (
         <>
-            <h1>Add Product</h1>
+            <h1 className="mb-4 text-2xl font-bold">Add Product</h1>
 
-            <ProductForm initialValues={initialValues} onSubmit={createProduct} />
+            <ProductForm
+                initialValues={initialValues}
+                onSubmit={createProduct}
+            />
 
-            <p className="text-red-600">{errorMsg}</p>
+            <div className="max-w-lg">
+                <ErrorAlert message={errorMsg} />
+            </div>
 
-            <Link href="/products" className="underline">
+            <Link
+                href="/products"
+                className="mt-4 inline-block text-brand hover:underline dark:text-blue-400"
+            >
                 Back to products
             </Link>
         </>

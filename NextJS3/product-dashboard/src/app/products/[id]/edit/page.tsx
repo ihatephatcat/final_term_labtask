@@ -1,5 +1,6 @@
 ﻿import { Suspense } from "react"
 import EditProductClient from "../../../../custom_components/EditProductClient"
+import SkeletonCards from "../../../../custom_components/SkeletonCards"
 
 export const instant = false
 
@@ -17,7 +18,7 @@ async function EditProduct({ params }: EditPageProps) {
 
 export default function EditProductPage({ params }: EditPageProps) {
     return (
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<SkeletonCards />}>
             <EditProduct params={params} />
         </Suspense>
     )
