@@ -16,6 +16,7 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
     const [loading, setLoading] = useState<boolean>(true)
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [updateError, setUpdateError] = useState<string>("")
+    const [toggleError, setToggleError] = useState<string>("")
 
     useEffect(() => {
         async function loadProduct() {
@@ -51,6 +52,18 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
         }
     }
 
+    async function toggleActive() {
+        setToggleError("")
+
+        try {
+            const response = await axios.patch(`http://localhost:4000/products/${id}/toggle`)
+            setProduct(response.data.data)
+        }
+        catch (error) {
+            setToggleError(getErrorMessage(error))
+        }
+    }
+
     if (loading) {
         return <p>Loading...</p>
     }
@@ -79,6 +92,12 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
             <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
             <p>Created At: {product.createdAt}</p>
             <p>Updated At: {product.updatedAt}</p>
+
+            <button className="border px-2" onClick={toggleActive}>
+                Toggle Active
+            </button>
+
+            <p className="text-red-600">{toggleError}</p>
 
             <br />
 

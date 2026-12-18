@@ -13,6 +13,7 @@ export default function Products() {
     const [keyword, setKeyword] = useState<string>("")
     const [loading, setLoading] = useState<boolean>(true)
     const [errorMsg, setErrorMsg] = useState<string>("")
+    const [toggleError, setToggleError] = useState<string>("")
 
     useEffect(() => {
         async function loadProducts() {
@@ -62,6 +63,22 @@ export default function Products() {
         }
     }
 
+    async function toggleProduct(id: number) {
+        setToggleError("")
+
+        try {
+            const response = await axios.patch(`http://localhost:4000/products/${id}/toggle`)
+            const updatedProduct: Product = response.data.data
+
+            setProducts((previous) => previous.map((p) => (
+                p.id === id ? updatedProduct : p
+            )))
+        }
+        catch (error) {
+            setToggleError(getErrorMessage(error))
+        }
+    }
+
     return (
         <>
             <h1>Products</h1>
@@ -104,6 +121,8 @@ export default function Products() {
                 }
             </div>
 
+            <p className="text-red-600">{toggleError}</p>
+
             {
                 loading ? (
                     <p>Loading...</p>
@@ -115,7 +134,11 @@ export default function Products() {
                     <div className="product-grid">
                         {
                             products.map((p) => (
-                                <ProductCard key={p.id} product={p}></ProductCard>
+                                <ProductCard
+                                    key={p.id}
+                                    product={p}
+                                    onToggle={toggleProduct}
+                                />
                             ))
                         }
                     </div>

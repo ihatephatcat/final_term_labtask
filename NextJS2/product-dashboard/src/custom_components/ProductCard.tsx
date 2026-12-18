@@ -1,12 +1,13 @@
-import type { Product } from "../types/product"
+﻿import type { Product } from "../types/product"
 import Link from "next/link"
 import styles from "./ProductCard.module.css"
 
 type ProductCardProps = {
-    product: Product
+    product: Product,
+    onToggle?: (id: number) => Promise<void>
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, onToggle }: ProductCardProps) {
     return (
         <div className={styles.card}>
             <h2>{product.name}</h2>
@@ -19,6 +20,18 @@ export default function ProductCard({ product }: ProductCardProps) {
             <Link href={`/products/${product.id}`}>
                 View details
             </Link>
+
+            {
+                onToggle && (
+                    <button
+                        className="border px-2 ml-2"
+                        type="button"
+                        onClick={() => onToggle(product.id)}
+                    >
+                        Toggle Active
+                    </button>
+                )
+            }
         </div>
     )
 }
