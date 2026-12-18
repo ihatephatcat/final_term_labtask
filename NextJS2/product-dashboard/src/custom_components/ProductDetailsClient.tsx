@@ -99,6 +99,11 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
 
             <p className="text-red-600">{toggleError}</p>
 
+            <Link href={`/products/${id}/edit`} className="underline">
+                Edit
+            </Link>
+
+            <br />
             <br />
 
             <h2>Update Price and Stock</h2>
