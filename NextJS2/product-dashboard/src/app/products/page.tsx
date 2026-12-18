@@ -14,6 +14,7 @@ export default function Products() {
     const [loading, setLoading] = useState<boolean>(true)
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [toggleError, setToggleError] = useState<string>("")
+    const [deleteError, setDeleteError] = useState<string>("")
 
     useEffect(() => {
         async function loadProducts() {
@@ -79,6 +80,25 @@ export default function Products() {
         }
     }
 
+    async function deleteProduct(id: number) {
+        setDeleteError("")
+
+        const confirmed = window.confirm("Are you sure you want to delete this product?")
+
+        if (!confirmed) {
+            return
+        }
+
+        try {
+            await axios.delete(`http://localhost:4000/products/${id}`)
+
+            setProducts((previous) => previous.filter((p) => p.id !== id))
+        }
+        catch (error) {
+            setDeleteError(getErrorMessage(error))
+        }
+    }
+
     return (
         <>
             <h1>Products</h1>
@@ -122,6 +142,7 @@ export default function Products() {
             </div>
 
             <p className="text-red-600">{toggleError}</p>
+            <p className="text-red-600">{deleteError}</p>
 
             {
                 loading ? (
@@ -138,6 +159,7 @@ export default function Products() {
                                     key={p.id}
                                     product={p}
                                     onToggle={toggleProduct}
+                                    onDelete={deleteProduct}
                                 />
                             ))
                         }

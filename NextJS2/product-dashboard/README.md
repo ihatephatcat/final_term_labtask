@@ -1,36 +1,74 @@
-# Next.js Lab 01 - Product Inventory Dashboard
+﻿# Next.js Lab 02 - Product Inventory Dashboard
 
-## Features
+## Topic
 
-- Reusable ProductCard component
-- TypeScript product type and mock data
-- Navigation bar with active route highlighting
-- Home dashboard statistics
-- Dynamic product details
-- Custom 404 page
-- CSS Modules and CSS variables
+API Integration with Axios
 
 ## Technologies
 
 - Next.js
 - React
 - TypeScript
-- CSS Modules
+- Axios
+- Tailwind CSS
+- NestJS
+- PostgreSQL
 - pnpm
 
-## Installation
+## Features
+
+- Fetch products from the backend API
+- Display inventory statistics on the home page
+- View individual product details
+- Search products by name
+- Filter products by category
+- Create new products
+- Partially update price and stock
+- Toggle product active status
+- Edit product information
+- Delete products with confirmation
+- Display loading, empty and error states
+- Display backend validation messages
+
+## Backend
+
+This project uses the Product Inventory API from Midterm Lab Task 04.
+
+Repository: https://github.com/ihatephatcat/MidTermLabTask
+
+Backend URL: http://localhost:4000
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| GET | /products | Get all products |
+| GET | /products/:id | Get product details |
+| GET | /products/search?keyword=... | Search products |
+| GET | /products/category/:cat | Filter by category |
+| POST | /products | Create a product |
+| PATCH | /products/:id | Update selected fields |
+| PATCH | /products/:id/toggle | Toggle active status |
+| PUT | /products/:id | Replace product information |
+| DELETE | /products/:id | Delete a product |
+
+## Running the Project
+
+Start PostgreSQL and the NestJS backend on port 4000.
+
+Install frontend dependencies:
 
 ```bash
 pnpm install
 ```
 
-## Run the Application
+Start the development server:
 
 ```bash
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 in the browser.
 
 ## Production Build
 
@@ -46,4 +84,4 @@ pnpm lint
 
 ## Status
 
-Lab 01 - Completed
+Lab 02 - Completed

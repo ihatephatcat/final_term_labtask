@@ -4,10 +4,11 @@ import styles from "./ProductCard.module.css"
 
 type ProductCardProps = {
     product: Product,
-    onToggle?: (id: number) => Promise<void>
+    onToggle?: (id: number) => Promise<void>,
+    onDelete?: (id: number) => Promise<void>
 }
 
-export default function ProductCard({ product, onToggle }: ProductCardProps) {
+export default function ProductCard({ product, onToggle, onDelete }: ProductCardProps) {
     return (
         <div className={styles.card}>
             <h2>{product.name}</h2>
@@ -29,6 +30,18 @@ export default function ProductCard({ product, onToggle }: ProductCardProps) {
                         onClick={() => onToggle(product.id)}
                     >
                         Toggle Active
+                    </button>
+                )
+            }
+
+            {
+                onDelete && (
+                    <button
+                        className="border px-2 ml-2 text-red-600"
+                        type="button"
+                        onClick={() => onDelete(product.id)}
+                    >
+                        Delete
                     </button>
                 )
             }

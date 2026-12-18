@@ -10,6 +10,7 @@ Advanced Programming in Web Technology
 | React2  | State Management, Side Effects and Interactivity | Completed |
 | React3  | Context API and Form Validation                  | Completed |
 | NextJS1 | Components and Routing                           | Completed |
+| NextJS2 | API Integration with Axios                       | Completed |
 
 ## Technologies
 
@@ -19,6 +20,10 @@ Advanced Programming in Web Technology
 - Vite
 - CSS
 - PropTypes
+- Axios
+- Tailwind CSS
+- NestJS
+- PostgreSQL
 - pnpm
 
 ## React Lab Series
@@ -34,5 +39,6 @@ The three React labs progressively implement a Student Dashboard.
 The Next.js labs progressively implement a Product Inventory Dashboard.
 
 - NextJS1: Components, mock data, routing and dynamic product details.
+- NextJS2: Axios integration with the NestJS backend, CRUD operations, search, category filtering and error handling.
 
 Each lab is maintained as a separate runnable project.
