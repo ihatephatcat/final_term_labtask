@@ -1,6 +1,8 @@
-import { products } from "../../../data/products"
+﻿import { products } from "../../../data/products"
 import { notFound } from "next/navigation"
 import Link from "next/link"
+
+export const instant = false
 
 export function generateStaticParams() {
     return products.map((p) => ({
