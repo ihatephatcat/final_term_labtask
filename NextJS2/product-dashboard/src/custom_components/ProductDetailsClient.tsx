@@ -1,10 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import axios from "axios"
 import Link from "next/link"
 import type { Product } from "../types/product"
 import { getErrorMessage } from "../utils/error"
+import PriceStockForm from "./PriceStockForm"
 
 type ProductDetailsProps = {
     id: string
@@ -14,6 +15,7 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
     const [product, setProduct] = useState<Product | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
     const [errorMsg, setErrorMsg] = useState<string>("")
+    const [updateError, setUpdateError] = useState<string>("")
 
     useEffect(() => {
         async function loadProduct() {
@@ -31,6 +33,23 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
 
         loadProduct()
     }, [id])
+
+    async function updatePriceStock(price: number, stock: number) {
+        setUpdateError("")
+
+        try {
+            await axios.patch(`http://localhost:4000/products/${id}`, {
+                price: price,
+                stock: stock
+            })
+
+            const response = await axios.get(`http://localhost:4000/products/${id}`)
+            setProduct(response.data.data)
+        }
+        catch (error) {
+            setUpdateError(getErrorMessage(error))
+        }
+    }
 
     if (loading) {
         return <p>Loading...</p>
@@ -60,6 +79,19 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
             <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
             <p>Created At: {product.createdAt}</p>
             <p>Updated At: {product.updatedAt}</p>
+
+            <br />
+
+            <h2>Update Price and Stock</h2>
+
+            <PriceStockForm
+                key={`${product.price}-${product.stock}`}
+                initialPrice={product.price}
+                initialStock={product.stock}
+                onUpdate={updatePriceStock}
+            />
+
+            <p className="text-red-600">{updateError}</p>
 
             <br />
 
