@@ -69,7 +69,7 @@ export default function EditProductClient({ id }: EditProductProps) {
             <>
                 <ErrorAlert message={errorMsg || "Product not found"} />
 
-                <Link href="/products" className="text-brand hover:underline dark:text-blue-400">
+                <Link href="/products" className="text-sm text-gray-600 hover:underline dark:text-gray-300">
                     Back to products
                 </Link>
             </>
@@ -87,23 +87,27 @@ export default function EditProductClient({ id }: EditProductProps) {
 
     return (
         <>
-            <h1 className="mb-4 text-2xl font-bold">Edit Product</h1>
+            <div className="mb-6 flex max-w-xl flex-wrap items-center justify-between gap-3">
+                <h1 className="text-2xl font-semibold tracking-tight">
+                    Edit Product
+                </h1>
+
+                <Link
+                    href={`/products/${id}`}
+                    className="text-sm text-gray-600 hover:underline dark:text-gray-300"
+                >
+                    Back to product details
+                </Link>
+            </div>
 
             <ProductForm
                 initialValues={initialValues}
                 onSubmit={updateProduct}
             />
 
-            <div className="max-w-lg">
+            <div className="max-w-xl">
                 <ErrorAlert message={errorMsg} />
             </div>
-
-            <Link
-                href={`/products/${id}`}
-                className="mt-4 inline-block text-brand hover:underline dark:text-blue-400"
-            >
-                Back to product details
-            </Link>
         </>
     )
 }

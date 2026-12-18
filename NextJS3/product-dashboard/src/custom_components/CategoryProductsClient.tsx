@@ -40,16 +40,18 @@ export default function CategoryProductsClient({ category }: CategoryProductsPro
 
     return (
         <>
-            <h1 className="mb-3 text-2xl font-bold">
-                Category: {category}
-            </h1>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                    Category: {category}
+                </h1>
 
-            <Link
-                href="/products"
-                className="mb-4 inline-block text-brand hover:underline dark:text-blue-400"
-            >
-                Back to products
-            </Link>
+                <Link
+                    href="/products"
+                    className="text-sm text-gray-600 hover:underline dark:text-gray-300"
+                >
+                    Back to products
+                </Link>
+            </div>
 
             {
                 loading ? (
@@ -57,7 +59,9 @@ export default function CategoryProductsClient({ category }: CategoryProductsPro
                 ) : errorMsg ? (
                     <ErrorAlert message={errorMsg} />
                 ) : products.length === 0 ? (
-                    <p>No products yet</p>
+                    <p className="rounded-lg border border-gray-200 bg-white p-8 text-center text-sm text-gray-600 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
+                        No products yet
+                    </p>
                 ) : (
                     <div className="product-grid">
                         {

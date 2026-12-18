@@ -3,19 +3,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --color-brand: #2563eb;
-    --color-brand-dark: #1d4ed8;
+    --color-brand: #292524;
+    --color-brand-dark: #171717;
+
+    --color-gray-50: #faf9f6;
+    --color-gray-100: #f0efeb;
+    --color-gray-200: #e2dfda;
+    --color-gray-300: #d2cec6;
+    --color-gray-400: #a8a39b;
+    --color-gray-500: #7d776e;
+    --color-gray-600: #5d5952;
+    --color-gray-700: #42403b;
+    --color-gray-800: #2d2b28;
+    --color-gray-900: #1d1c1a;
+    --color-gray-950: #141311;
 }
 
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #f7f6f2;
+    --foreground: #292524;
     color-scheme: light;
 }
 
 .dark {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #141311;
+    --foreground: #eeece8;
     color-scheme: dark;
 }
 
@@ -29,7 +41,7 @@
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 .product-grid {
@@ -45,13 +57,13 @@ body {
 }
 
 .page-content {
-    @apply mx-auto w-full max-w-7xl px-4 py-6;
+    @apply mx-auto w-full max-w-6xl px-4 py-6;
 
     @variant sm {
         @apply px-6;
     }
 
     @variant lg {
-        @apply px-8;
+        @apply px-8 py-8;
     }
 }

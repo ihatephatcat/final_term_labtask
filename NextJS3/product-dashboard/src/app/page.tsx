@@ -41,13 +41,9 @@ export default function Home() {
 
     return (
         <>
-            <h1 className="mb-2 text-3xl font-bold text-brand dark:text-blue-400">
+            <h1 className="mb-6 text-2xl font-semibold tracking-tight text-brand sm:text-3xl dark:text-gray-100">
                 Product Inventory Dashboard
             </h1>
-
-            <p className="mb-6 text-gray-600 dark:text-gray-300">
-                Manage your products in one place.
-            </p>
 
             {
                 loading ? (
@@ -55,18 +51,18 @@ export default function Home() {
                 ) : errorMsg ? (
                     <ErrorAlert message={errorMsg} />
                 ) : (
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         {
                             stats.map((stat) => (
                                 <div
                                     key={stat.label}
-                                    className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900"
+                                    className="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900"
                                 >
-                                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                                         {stat.label}
                                     </p>
 
-                                    <p className="mt-2 text-3xl font-bold text-brand dark:text-blue-400">
+                                    <p className="mt-3 text-3xl font-semibold tracking-tight">
                                         {stat.value}
                                     </p>
                                 </div>

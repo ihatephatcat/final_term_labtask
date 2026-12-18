@@ -18,8 +18,8 @@ export default function Navbar() {
     ]
 
     return (
-        <nav className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <nav className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
 
                 <Button
                     variant="secondary"
@@ -33,7 +33,7 @@ export default function Navbar() {
 
                 <div
                     id="nav-links"
-                    className={`${menuOpen ? "flex" : "hidden"} order-3 w-full flex-col gap-2 md:order-none md:flex md:w-auto md:flex-row md:items-center`}
+                    className={`${menuOpen ? "flex" : "hidden"} order-3 w-full flex-col gap-1 md:order-none md:flex md:w-auto md:flex-row md:items-center`}
                 >
                     {
                         links.map((link) => {
@@ -45,7 +45,11 @@ export default function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     onClick={() => setMenuOpen(false)}
-                                    className={`rounded-md px-3 py-2 text-sm font-medium ${active ? "bg-brand text-white hover:bg-brand-dark" : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700"}`}
+                                    className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                                        active
+                                            ? "bg-gray-100 text-gray-950 dark:bg-gray-800 dark:text-gray-100"
+                                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-950 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+                                    }`}
                                 >
                                     {link.name}
                                 </Link>

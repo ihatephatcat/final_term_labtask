@@ -104,40 +104,47 @@ export default function Products() {
 
     return (
         <>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-2xl font-bold">Products</h1>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                    Products
+                </h1>
 
                 <Link
                     href="/products/new"
-                    className="rounded-md bg-brand px-3 py-2 text-sm font-medium text-white hover:bg-brand-dark"
+                    className="rounded-md border border-brand bg-brand px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-dark dark:border-gray-100 dark:bg-gray-100 dark:text-gray-950 dark:hover:bg-gray-300"
                 >
                     Add Product
                 </Link>
             </div>
 
-            <form className="mb-4 flex flex-wrap items-center gap-2" onSubmit={(e) => {
+            <form className="mb-5 flex flex-wrap items-end gap-2" onSubmit={(e) => {
                 e.preventDefault()
                 searchProducts()
             }}>
-                <label htmlFor="keyword" className="text-sm font-medium">
-                    Search:
-                </label>
+                <div className="w-full sm:w-80">
+                    <label htmlFor="keyword" className="mb-1.5 block text-sm font-medium">
+                        Search products
+                    </label>
 
-                <input
-                    id="keyword"
-                    type="text"
-                    className="rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand dark:border-gray-600 dark:bg-gray-800"
-                    value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
-                />
+                    <input
+                        id="keyword"
+                        type="text"
+                        placeholder="Search by name"
+                        className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-gray-500 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-gray-700"
+                        value={keyword}
+                        onChange={(e) => setKeyword(e.target.value)}
+                    />
+                </div>
 
                 <Button type="submit" disabled={loading}>
                     Search
                 </Button>
             </form>
 
-            <div className="mb-4">
-                <p className="mb-2 font-medium">Categories:</p>
+            <div className="mb-6">
+                <p className="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
+                    Categories
+                </p>
 
                 <div className="flex flex-wrap gap-2">
                     {
@@ -145,7 +152,7 @@ export default function Products() {
                             <Link
                                 key={category}
                                 href={`/products/category/${encodeURIComponent(category)}`}
-                                className="rounded-md bg-gray-100 px-3 py-1 text-sm hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700"
+                                className="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                             >
                                 {category}
                             </Link>
@@ -163,7 +170,9 @@ export default function Products() {
                 ) : errorMsg ? (
                     <ErrorAlert message={errorMsg} />
                 ) : products.length === 0 ? (
-                    <p>No products yet</p>
+                    <p className="rounded-lg border border-gray-200 bg-white p-8 text-center text-sm text-gray-600 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
+                        No products yet
+                    </p>
                 ) : (
                     <div className="product-grid">
                         {

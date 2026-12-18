@@ -63,23 +63,24 @@ export default function NewProduct() {
 
     return (
         <>
-            <h1 className="mb-4 text-2xl font-bold">Add Product</h1>
+            <div className="mb-6 flex max-w-xl flex-wrap items-center justify-between gap-3">
+                <h1 className="text-2xl font-semibold tracking-tight">
+                    Add Product
+                </h1>
+
+                <Link href="/products" className="text-sm text-gray-600 hover:underline dark:text-gray-300">
+                    Back to products
+                </Link>
+            </div>
 
             <ProductForm
                 initialValues={initialValues}
                 onSubmit={createProduct}
             />
 
-            <div className="max-w-lg">
+            <div className="max-w-xl">
                 <ErrorAlert message={errorMsg} />
             </div>
-
-            <Link
-                href="/products"
-                className="mt-4 inline-block text-brand hover:underline dark:text-blue-400"
-            >
-                Back to products
-            </Link>
         </>
     )
 }
