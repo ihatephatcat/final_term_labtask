@@ -12,6 +12,7 @@ Advanced Programming in Web Technology
 | NextJS1 | Components and Routing                           | Completed |
 | NextJS2 | API Integration with Axios                       | Completed |
 | NextJS3 | Tailwind CSS, Responsive Design and Dark Mode     | Completed |
+| NextJS4 | CSR, SSR and SSG                                 | Completed |
 
 ## Technologies
 
@@ -42,5 +43,6 @@ The Next.js labs progressively implement a Product Inventory Dashboard.
 - NextJS1: Components, mock data, routing and dynamic product details.
 - NextJS2: Axios integration with the NestJS backend, CRUD operations, search, category filtering and error handling.
 - NextJS3: Minimalistic Tailwind styling, reusable UI components, responsive layouts, form feedback and persistent dark mode.
+- NextJS4: Comparison of Client-Side Rendering, Server-Side Rendering and Static Site Generation.
 
 Each lab is maintained as a separate runnable project.
