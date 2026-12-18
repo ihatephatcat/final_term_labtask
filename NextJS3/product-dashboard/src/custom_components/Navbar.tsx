@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import Button from "./Button"
+import ThemeToggle from "./ThemeToggle"
 
 export default function Navbar() {
     const pathname = usePathname()
@@ -18,11 +19,11 @@ export default function Navbar() {
 
     return (
         <nav className="border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-            <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 md:flex-row md:items-center lg:px-8">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
 
                 <Button
                     variant="secondary"
-                    className="self-start md:hidden"
+                    className="md:hidden"
                     aria-expanded={menuOpen}
                     aria-controls="nav-links"
                     onClick={() => setMenuOpen(!menuOpen)}
@@ -32,7 +33,7 @@ export default function Navbar() {
 
                 <div
                     id="nav-links"
-                    className={`${menuOpen ? "flex" : "hidden"} flex-col gap-2 md:flex md:flex-row md:items-center`}
+                    className={`${menuOpen ? "flex" : "hidden"} order-3 w-full flex-col gap-2 md:order-none md:flex md:w-auto md:flex-row md:items-center`}
                 >
                     {
                         links.map((link) => {
@@ -51,6 +52,10 @@ export default function Navbar() {
                             )
                         })
                     }
+                </div>
+
+                <div className="ml-auto">
+                    <ThemeToggle />
                 </div>
             </div>
         </nav>
