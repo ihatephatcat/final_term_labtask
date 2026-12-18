@@ -6,6 +6,7 @@ import Link from "next/link"
 import type { Product } from "../types/product"
 import { getErrorMessage } from "../utils/error"
 import PriceStockForm from "./PriceStockForm"
+import Button from "./Button"
 
 type ProductDetailsProps = {
     id: string
@@ -72,7 +73,7 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
         return (
             <>
                 <p>{errorMsg || "Product not found"}</p>
-                <Link href="/products" className="underline">
+                <Link href="/products" className="text-brand hover:underline dark:text-blue-400">
                     Back to products
                 </Link>
             </>
@@ -81,32 +82,52 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
 
     return (
         <>
-            <h1>Product Details</h1>
+            <h1 className="mb-4 text-2xl font-bold">Product Details</h1>
 
-            <p>ID: {product.id}</p>
-            <p>Name: {product.name}</p>
-            <p>Description: {product.description === null ? "No description" : product.description}</p>
-            <p>Price: {product.price}</p>
-            <p>Stock: {product.stock}</p>
-            <p>Category: {product.category}</p>
-            <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
-            <p>Created At: {product.createdAt}</p>
-            <p>Updated At: {product.updatedAt}</p>
+            <div className="mb-6 space-y-2 rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900">
+                <p>ID: {product.id}</p>
+                <p>Name: {product.name}</p>
+                <p>Description: {product.description === null ? "No description" : product.description}</p>
+                <p>Price: ${product.price}</p>
+                <p>Stock: {product.stock}</p>
+                <p>Category: {product.category}</p>
 
-            <button className="border px-2" onClick={toggleActive}>
-                Toggle Active
-            </button>
+                <div className="flex flex-wrap items-center gap-2">
+                    <span>Status:</span>
 
-            <p className="text-red-600">{toggleError}</p>
+                    <span className={`rounded-full px-3 py-1 text-xs font-medium ${product.isActive ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-700"}`}>
+                        {product.isActive ? "Active" : "Inactive"}
+                    </span>
 
-            <Link href={`/products/${id}/edit`} className="underline">
-                Edit
-            </Link>
+                    {
+                        product.stock < 10 && (
+                            <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
+                                Low stock
+                            </span>
+                        )
+                    }
+                </div>
 
-            <br />
-            <br />
+                <p className="break-all">Created At: {product.createdAt}</p>
+                <p className="break-all">Updated At: {product.updatedAt}</p>
 
-            <h2>Update Price and Stock</h2>
+                <div className="flex flex-wrap items-center gap-3 pt-3">
+                    <Button variant="secondary" onClick={toggleActive}>
+                        Toggle Active
+                    </Button>
+
+                    <Link
+                        href={`/products/${id}/edit`}
+                        className="text-brand hover:underline dark:text-blue-400"
+                    >
+                        Edit
+                    </Link>
+                </div>
+
+                <p className="text-red-600">{toggleError}</p>
+            </div>
+
+            <h2 className="mb-3 text-lg font-bold">Update Price and Stock</h2>
 
             <PriceStockForm
                 key={`${product.price}-${product.stock}`}
@@ -117,9 +138,7 @@ export default function ProductDetailsClient({ id }: ProductDetailsProps) {
 
             <p className="text-red-600">{updateError}</p>
 
-            <br />
-
-            <Link href="/products" className="underline">
+            <Link href="/products" className="mt-4 inline-block text-brand hover:underline dark:text-blue-400">
                 Back to products
             </Link>
         </>

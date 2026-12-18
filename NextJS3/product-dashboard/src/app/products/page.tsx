@@ -5,6 +5,7 @@ import axios from "axios"
 import Link from "next/link"
 import type { Product } from "../../types/product"
 import ProductCard from "../../custom_components/ProductCard"
+import Button from "../../custom_components/Button"
 import { getErrorMessage } from "../../utils/error"
 
 export default function Products() {
@@ -101,44 +102,54 @@ export default function Products() {
 
     return (
         <>
-            <h1>Products</h1>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-2xl font-bold">Products</h1>
 
-            <Link href="/products/new" className="underline">
-                Add Product
-            </Link>
+                <Link
+                    href="/products/new"
+                    className="rounded-md bg-brand px-3 py-2 text-sm font-medium text-white hover:bg-brand-dark"
+                >
+                    Add Product
+                </Link>
+            </div>
 
-            <form onSubmit={(e) => {
+            <form className="mb-4 flex flex-wrap items-center gap-2" onSubmit={(e) => {
                 e.preventDefault()
                 searchProducts()
             }}>
-                <label>Search: </label>
+                <label htmlFor="keyword" className="text-sm font-medium">
+                    Search:
+                </label>
 
                 <input
+                    id="keyword"
                     type="text"
-                    className="border"
+                    className="rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand dark:border-gray-600 dark:bg-gray-800"
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                 />
 
-                <button className="border px-2" type="submit">
+                <Button type="submit">
                     Search
-                </button>
+                </Button>
             </form>
 
-            <div>
-                <p>Categories:</p>
+            <div className="mb-4">
+                <p className="mb-2 font-medium">Categories:</p>
 
-                {
-                    categories.map((category) => (
-                        <Link
-                            key={category}
-                            href={`/products/category/${encodeURIComponent(category)}`}
-                            className="underline mr-4"
-                        >
-                            {category}
-                        </Link>
-                    ))
-                }
+                <div className="flex flex-wrap gap-2">
+                    {
+                        categories.map((category) => (
+                            <Link
+                                key={category}
+                                href={`/products/category/${encodeURIComponent(category)}`}
+                                className="rounded-md bg-gray-100 px-3 py-1 text-sm hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700"
+                            >
+                                {category}
+                            </Link>
+                        ))
+                    }
+                </div>
             </div>
 
             <p className="text-red-600">{toggleError}</p>
