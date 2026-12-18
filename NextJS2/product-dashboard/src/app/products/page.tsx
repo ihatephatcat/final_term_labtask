@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react"
 import axios from "axios"
+import Link from "next/link"
 import type { Product } from "../../types/product"
 import ProductCard from "../../custom_components/ProductCard"
 import { getErrorMessage } from "../../utils/error"
 
 export default function Products() {
     const [products, setProducts] = useState<Product[]>([])
+    const [categories, setCategories] = useState<string[]>([])
+    const [keyword, setKeyword] = useState<string>("")
     const [loading, setLoading] = useState<boolean>(true)
     const [errorMsg, setErrorMsg] = useState<string>("")
 
@@ -15,7 +18,10 @@ export default function Products() {
         async function loadProducts() {
             try {
                 const response = await axios.get("http://localhost:4000/products")
-                setProducts(response.data.data)
+                const data: Product[] = response.data.data
+
+                setProducts(data)
+                setCategories([...new Set(data.map((p) => p.category))])
             }
             catch (error) {
                 setErrorMsg(getErrorMessage(error))
@@ -28,9 +34,71 @@ export default function Products() {
         loadProducts()
     }, [])
 
+    async function searchProducts() {
+        setLoading(true)
+        setErrorMsg("")
+
+        try {
+            let url = "http://localhost:4000/products"
+
+            if (keyword.trim() !== "") {
+                url = `http://localhost:4000/products/search?keyword=${encodeURIComponent(keyword.trim())}`
+            }
+
+            const response = await axios.get(url)
+            const data: Product[] = response.data.data
+
+            setProducts(data)
+
+            if (keyword.trim() === "") {
+                setCategories([...new Set(data.map((p) => p.category))])
+            }
+        }
+        catch (error) {
+            setErrorMsg(getErrorMessage(error))
+        }
+        finally {
+            setLoading(false)
+        }
+    }
+
     return (
         <>
             <h1>Products</h1>
+
+            <form onSubmit={(e) => {
+                e.preventDefault()
+                searchProducts()
+            }}>
+                <label>Search: </label>
+
+                <input
+                    type="text"
+                    className="border"
+                    value={keyword}
+                    onChange={(e) => setKeyword(e.target.value)}
+                />
+
+                <button className="border px-2" type="submit">
+                    Search
+                </button>
+            </form>
+
+            <div>
+                <p>Categories:</p>
+
+                {
+                    categories.map((category) => (
+                        <Link
+                            key={category}
+                            href={`/products/category/${encodeURIComponent(category)}`}
+                            className="underline mr-4"
+                        >
+                            {category}
+                        </Link>
+                    ))
+                }
+            </div>
 
             {
                 loading ? (
